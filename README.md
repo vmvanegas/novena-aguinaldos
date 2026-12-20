@@ -2,6 +2,8 @@
 
 Web mobile-first para rezar la **Novena de Aguinaldos** del 16 al 24 de diciembre: guía interactiva noche por noche, las nueve consideraciones, los gozos, los villancicos y una breve historia de la tradición. Funciona sin conexión y se puede instalar en el celular.
 
+**Sitio publicado:** https://vmvanegas.github.io/novena-aguinaldos/
+
 > Proyecto independiente, sin vínculo con Colanta. Los textos se basan en la **Novena Navideña Colanta 2023**; el diseño y las ilustraciones son propios.
 
 ## Lo que incluye
@@ -37,10 +39,19 @@ npm run preview   # sirve la versión de producción en http://localhost:4173
 
 El `base` de Vite es relativo (`./`), así que `dist/` se puede publicar en la raíz de un dominio o en un subdirectorio (por ejemplo, GitHub Pages) sin cambiar rutas. El service worker solo se registra en la compilación de producción y necesita `https` o `localhost`.
 
+## Despliegue (GitHub Pages)
+
+El sitio se publica automáticamente con GitHub Actions: cada `push` a `main` instala dependencias (`npm ci`), compila (`npm run build`) y despliega `dist/` en GitHub Pages mediante `.github/workflows/deploy.yml`. No hay que ejecutar nada a mano: basta con hacer push a `main`.
+
+- Repositorio: https://github.com/vmvanegas/novena-aguinaldos
+- Sitio: https://vmvanegas.github.io/novena-aguinaldos/
+- Pages está configurado con origen **GitHub Actions** (Settings → Pages → Source: GitHub Actions).
+
 ## Estructura
 
 ```
 novena-aguinaldos/
+├─ .github/workflows/deploy.yml  # build y despliegue automático en GitHub Pages
 ├─ index.html                 # marcado semántico, sprite de iconos y diálogos
 ├─ public/
 │  ├─ favicon.svg
