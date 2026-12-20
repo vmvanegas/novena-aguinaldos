@@ -12,14 +12,14 @@ Web mobile-first para rezar la **Novena de Aguinaldos** del 16 al 24 de diciembr
 - **El orden, paso a paso**: ocho tarjetas que explican la estructura y llevan directo a cada paso de la guía.
 - **Guía interactiva**
   - Selector de las 9 noches (16–24 de diciembre). Si hoy cae en temporada, abre directamente el día de hoy.
-  - Acordeón con: señal de la cruz (+ acto de contrición opcional), oración para todos los días con 3 Glorias, consideración del día, oración a la Santísima Virgen con 3 Avemarías, oración a San José con Padrenuestro, Avemaría y Gloria, gozos, oración al Niño Jesús y villancicos.
+  - **Asistente paso a paso**: una pantalla por paso, con barra inferior fija (Anterior / Siguiente), indicador de pasos numerado, deslizamiento lateral y flechas del teclado. Al pulsar Siguiente se marca el paso como completado. Incluye el modo «Ver toda la noche» para leer los ocho pasos seguidos: señal de la cruz (+ acto de contrición opcional), oración para todos los días con 3 Glorias, consideración del día, oración a la Santísima Virgen con 3 Avemarías, oración a San José con Padrenuestro, Avemaría y Gloria, gozos, oración al Niño Jesús y villancicos.
   - Oraciones auxiliares desplegables (Padrenuestro, Avemaría, Gloria) para acompañar la oración.
-  - Progreso por noche (0–8 pasos) con anillo de avance, guardado en `localStorage`; celebración con confeti al completar una noche y paso automático a la siguiente.
+  - Progreso por noche (0–8 pasos) con anillo de avance, guardado en `localStorage`; se recuerda el último paso visto de cada noche. Celebración con confeti al completar una noche y paso automático a la siguiente.
 - **Gozos**: las 12 estrofas con su coro, tarjeta con la aspiración inicial y guía de uso (uno lee, todos responden).
 - **Villancicos**: los cuatro de la novena Colanta 2023 (*Tutaina*, *Antón*, *A la Nanita Nana* y *Vamos pastores, vamos*) más dos clásicos de diciembre (*Los peces en el río* y *Campana sobre campana*). Buscador sin acentos, letra en un panel a tamaño grande con control de tamaño de letra y navegación entre canciones.
 - **Historia y fuente**: origen de la novena, atribución, enlace al PDF original y nota editorial.
 - **PWA**: manifest, iconos, service worker y caché offline. Si el navegador ofrece instalación, aparece el botón «Instalar».
-- **Accesibilidad**: HTML semántico, foco visible, paneles cerrados `inert`, diálogos nativos, enlace «Saltar al contenido» y soporte de `prefers-reduced-motion`.
+- **Accesibilidad**: HTML semántico, foco visible, foco gestionado al cambiar de paso, diálogos nativos, enlace «Saltar al contenido» y soporte de `prefers-reduced-motion`.
 
 ## Stack
 

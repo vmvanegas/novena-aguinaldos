@@ -49,7 +49,7 @@ const STORAGE_KEY = 'novena-aguinaldos:v1';
 const STEP_IDS = STEPS.map((step) => step.id);
 const TOTAL_STEPS = STEPS.length;
 
-const defaultState = () => ({ completed: {}, lastDay: null, fontScale: 1 });
+const defaultState = () => ({ completed: {}, lastDay: null, fontScale: 1, current: {} });
 
 function loadState() {
   const base = defaultState();
@@ -66,6 +66,13 @@ function loadState() {
         if (!Array.isArray(ids)) continue;
         const clean = [...new Set(ids.filter((id) => STEP_IDS.includes(id)))];
         if (clean.length) base.completed[dayNum] = clean;
+      }
+    }
+    if (parsed.current && typeof parsed.current === 'object') {
+      for (const [day, id] of Object.entries(parsed.current)) {
+        const dayNum = Number(day);
+        if (!Number.isInteger(dayNum) || dayNum < 1 || dayNum > DAYS.length) continue;
+        if (STEP_IDS.includes(id)) base.current[dayNum] = id;
       }
     }
     const lastDay = Number(parsed.lastDay);
@@ -201,7 +208,13 @@ const progressSubEl = $('#progressSub');
 const resetNightBtn = $('#resetNight');
 
 let activeDay = isSeason ? todayDay : state.lastDay || 1;
-let openStepId = null;
+let wizardMode = 'step';
+let currentStepId = state.current[activeDay] || firstIncompleteStep(activeDay);
+
+function firstIncompleteStep(day) {
+  const done = completedFor(day);
+  return (STEPS.find((step) => !done.includes(step.id)) || STEPS[0]).id;
+}
 
 /* ---------- Selector de día ---------- */
 
@@ -249,6 +262,7 @@ function selectDay(dayNumber, { scroll = true } = {}) {
   const next = clamp(Number(dayNumber) || 1, 1, DAYS.length);
   activeDay = next;
   state.lastDay = activeDay;
+  currentStepId = state.current[activeDay] || firstIncompleteStep(activeDay);
   saveState();
   syncDayButtons();
   renderSteps();
@@ -390,83 +404,164 @@ function stepContent(id) {
   }
 }
 
-/* ---------- Render del acordeón ---------- */
+/* ---------- Render del asistente de pasos ---------- */
+
+function stepArticle(step, index) {
+  const done = completedFor(activeDay).includes(step.id);
+  const isCurrent = step.id === currentStepId;
+
+  return `
+    <article class="step${isCurrent ? ' is-current' : ''}${done ? ' is-done' : ''}"
+      data-step="${step.id}" id="paso-${step.id}">
+      <header class="step__head">
+        <span class="step__num" aria-hidden="true">${pad(index + 1)}</span>
+        <span class="step__titles">
+          <span class="step__kind">${step.kind}</span>
+          <h3 class="step__title" tabindex="-1" data-step-title>${step.title}</h3>
+          <span class="step__hint">${step.hint}</span>
+        </span>
+        <button class="step__done" type="button" aria-pressed="${done}"
+          aria-label="${done ? 'Desmarcar' : 'Marcar'} «${step.title}» como completado"
+          title="${done ? 'Completado: toca para desmarcar' : 'Marcar como completado'}">
+          ${icon('check')}
+        </button>
+      </header>
+      <div class="step__body">
+        ${stepContent(step.id)}
+      </div>
+    </article>`;
+}
 
 function renderSteps() {
   if (!stepsEl) return;
   const done = completedFor(activeDay);
+  const index = Math.max(0, STEP_IDS.indexOf(currentStepId));
+  const isAll = wizardMode === 'all';
+  const isLast = index === TOTAL_STEPS - 1;
 
-  stepsEl.innerHTML = STEPS.map((step, index) => {
-    const isOpen = step.id === openStepId;
-    const isDone = done.includes(step.id);
-    const panelId = `step-panel-${step.id}`;
-    const toggleId = `step-toggle-${step.id}`;
-
-    return `
-      <article class="step${isOpen ? ' is-open' : ''}${isDone ? ' is-done' : ''}" data-step="${step.id}">
-        <div class="step__head">
-          <button class="step__toggle" type="button" id="${toggleId}" aria-expanded="${isOpen}" aria-controls="${panelId}">
-            <span class="step__num" aria-hidden="true">${pad(index + 1)}</span>
-            <span class="step__titles">
-              <span class="step__kind">${step.kind}</span>
-              <span class="step__title" role="heading" aria-level="3">${step.title}</span>
-              <span class="step__hint">${step.hint}</span>
-            </span>
-            ${icon('chevron', 'step__chevron')}
-          </button>
-          <button class="step__done" type="button" aria-pressed="${isDone}"
-            aria-label="${isDone ? 'Desmarcar' : 'Marcar'} «${step.title}» como completado"
-            title="${isDone ? 'Completado: toca para desmarcar' : 'Marcar como completado'}">
-            ${icon('check')}
-          </button>
-        </div>
-        <div class="step__panel" id="${panelId}" role="region" aria-labelledby="${toggleId}"
-          ${isOpen ? '' : 'aria-hidden="true" inert'}>
-          <div class="step__inner">
-            <div class="step__body">
-              ${stepContent(step.id)}
-            </div>
-          </div>
-        </div>
-      </article>`;
+  const dots = STEPS.map((step, i) => {
+    const dotDone = done.includes(step.id);
+    const isCurrent = step.id === currentStepId;
+    return `<button class="wizard__dot${dotDone ? ' is-done' : ''}" type="button"
+      data-wizard-dot="${step.id}" aria-label="Paso ${i + 1}: ${step.title}"
+      ${isCurrent ? 'aria-current="step"' : ''}>${i + 1}</button>`;
   }).join('');
+
+  const stage = isAll
+    ? STEPS.map((step, i) => stepArticle(step, i)).join('')
+    : stepArticle(STEPS[index], index);
+
+  stepsEl.innerHTML = `
+    <div class="wizard" data-mode="${isAll ? 'all' : 'step'}">
+      <div class="wizard__toolbar">
+        <span class="wizard__count">Paso <strong>${index + 1}</strong> de ${TOTAL_STEPS}</span>
+        <button class="wizard__mode" type="button" data-wizard-mode aria-pressed="${isAll}">
+          ${icon(isAll ? 'list' : 'book')}<span>${isAll ? 'Volver al paso a paso' : 'Ver toda la noche'}</span>
+        </button>
+      </div>
+
+      <div class="wizard__dots" role="group" aria-label="Ir a un paso">${dots}</div>
+
+      <div class="wizard__stage${isAll ? ' wizard__stage--all' : ''}" id="wizardStage">
+        ${stage}
+      </div>
+
+      ${isAll
+        ? `<div class="wizard__end">
+            <button class="wizard__btn wizard__btn--ghost" type="button" data-wizard-mode>
+              ${icon('arrow-up')}<span>Volver al paso a paso</span>
+            </button>
+          </div>`
+        : `<div class="wizard__nav">
+            <button class="wizard__btn wizard__btn--ghost" type="button" data-wizard-prev
+              aria-label="Paso anterior" ${index === 0 ? 'disabled' : ''}>
+              ${icon('arrow-left')}<span>Anterior</span>
+            </button>
+            <span class="wizard__nav-mid" aria-hidden="true">${index + 1}<i>/${TOTAL_STEPS}</i></span>
+            <button class="wizard__btn wizard__btn--primary" type="button" data-wizard-next
+              title="${isLast ? 'Completar la noche' : 'Marcar este paso y avanzar'}">
+              <span>${isLast ? 'Terminar' : 'Siguiente'}</span>${icon('arrow-right')}
+            </button>
+          </div>`}
+    </div>`;
 }
 
-function updateStepDom() {
-  if (!stepsEl) return;
-  $$('.step', stepsEl).forEach((stepEl) => {
-    const isOpen = stepEl.dataset.step === openStepId;
-    const toggle = $('.step__toggle', stepEl);
-    const panel = $('.step__panel', stepEl);
-    stepEl.classList.toggle('is-open', isOpen);
-    toggle?.setAttribute('aria-expanded', String(isOpen));
-    if (panel) {
-      panel.setAttribute('aria-hidden', String(!isOpen));
-      if (isOpen) panel.removeAttribute('inert');
-      else panel.setAttribute('inert', '');
-    }
+function focusStepTitle(stepId) {
+  const title = stepsEl?.querySelector(`.step[data-step="${stepId}"] [data-step-title]`);
+  if (title) title.focus({ preventScroll: true });
+}
+
+function updateWizardChrome() {
+  const wizard = stepsEl?.querySelector('.wizard');
+  if (!wizard) return;
+
+  const done = completedFor(activeDay);
+  const index = Math.max(0, STEP_IDS.indexOf(currentStepId));
+
+  const count = wizard.querySelector('.wizard__count strong');
+  if (count) count.textContent = String(index + 1);
+
+  wizard.querySelectorAll('[data-wizard-dot]').forEach((dot) => {
+    const id = dot.dataset.wizardDot;
+    dot.classList.toggle('is-done', done.includes(id));
+    if (id === currentStepId) dot.setAttribute('aria-current', 'step');
+    else dot.removeAttribute('aria-current');
   });
+
+  wizard.querySelectorAll('.step').forEach((stepEl) => {
+    stepEl.classList.toggle('is-current', stepEl.dataset.step === currentStepId);
+  });
+
+  const prev = wizard.querySelector('[data-wizard-prev]');
+  if (prev) prev.disabled = index === 0;
+
+  const nextLabel = wizard.querySelector('[data-wizard-next] span');
+  if (nextLabel) nextLabel.textContent = index === TOTAL_STEPS - 1 ? 'Terminar' : 'Siguiente';
 }
 
-function focusStepToggle(stepId) {
-  const toggle = stepsEl?.querySelector(`.step[data-step="${stepId}"] .step__toggle`);
-  if (toggle) toggle.focus({ preventScroll: true });
-}
-
-function goToStep(stepId, { scrollToGuide = false, focus = true } = {}) {
+function setCurrentStep(stepId, { focus = true, scroll = true } = {}) {
   if (!STEP_IDS.includes(stepId)) return;
-  openStepId = stepId;
-  updateStepDom();
+  currentStepId = stepId;
+  state.current[activeDay] = stepId;
+  saveState();
 
+  if (wizardMode === 'all') {
+    updateWizardChrome();
+    const target = stepsEl?.querySelector(`#paso-${stepId}`);
+    if (target && scroll) scrollToEl(target, 'start');
+    if (focus) focusStepTitle(stepId);
+    return;
+  }
+
+  renderSteps();
   window.requestAnimationFrame(() => {
-    if (scrollToGuide) {
-      scrollToEl(guideEl, 'start');
-    } else {
-      const stepEl = stepsEl?.querySelector(`.step[data-step="${stepId}"]`);
-      scrollToEl(stepEl, 'start');
-    }
-    if (focus) focusStepToggle(stepId);
+    const stage = $('#wizardStage');
+    stage?.classList.add('is-swapping');
+    if (scroll) scrollToEl(stage, 'start');
+    if (focus) focusStepTitle(stepId);
   });
+}
+
+function setWizardMode(mode) {
+  wizardMode = mode;
+  renderSteps();
+  window.requestAnimationFrame(() => {
+    if (mode === 'all') {
+      const target = stepsEl?.querySelector(`#paso-${currentStepId}`) || $('#wizardStage');
+      scrollToEl(target, 'start');
+      return;
+    }
+    const stage = $('#wizardStage');
+    stage?.classList.add('is-swapping');
+    scrollToEl(stage, 'start');
+    focusStepTitle(currentStepId);
+  });
+}
+
+function goToStep(stepId, { focus = true } = {}) {
+  if (!STEP_IDS.includes(stepId)) return;
+  wizardMode = 'step';
+  setCurrentStep(stepId, { focus });
 }
 
 /* ---------- Progreso ---------- */
@@ -521,6 +616,7 @@ function toggleDone(stepId) {
 
   stepEl.classList.toggle('is-done', !wasDone);
   updateDoneButton(stepEl, stepId, !wasDone);
+  updateWizardChrome();
   updateProgress();
 
   if (wasDone) {
@@ -536,25 +632,59 @@ function toggleDone(stepId) {
   }
 
   toast(`«${step?.title || 'Paso'}» completado`);
+}
 
-  const currentIndex = STEP_IDS.indexOf(stepId);
-  const orderedNext = [...STEPS.slice(currentIndex + 1), ...STEPS.slice(0, currentIndex)].find(
-    (item) => !next.includes(item.id),
-  );
+function markCurrentDone() {
+  const done = completedFor(activeDay);
+  if (!done.includes(currentStepId)) toggleDone(currentStepId);
+}
 
-  if (orderedNext) {
-    openStepId = orderedNext.id;
-    updateStepDom();
-    window.requestAnimationFrame(() => {
-      const nextEl = stepsEl.querySelector(`.step[data-step="${orderedNext.id}"]`);
-      scrollToEl(nextEl, 'center');
-      focusStepToggle(orderedNext.id);
-    });
+function goNext() {
+  const index = STEP_IDS.indexOf(currentStepId);
+  markCurrentDone();
+
+  if (index < TOTAL_STEPS - 1) {
+    setCurrentStep(STEP_IDS[index + 1]);
+    return;
   }
+
+  if (!isNightComplete(activeDay)) {
+    const missing = TOTAL_STEPS - completedFor(activeDay).length;
+    toast(`Faltan ${missing} ${missing === 1 ? 'paso' : 'pasos'} por completar.`);
+  }
+}
+
+function goPrev() {
+  const index = STEP_IDS.indexOf(currentStepId);
+  if (index > 0) setCurrentStep(STEP_IDS[index - 1]);
 }
 
 function onStepsClick(event) {
   if (!stepsEl) return;
+
+  const prevBtn = event.target.closest('[data-wizard-prev]');
+  if (prevBtn) {
+    goPrev();
+    return;
+  }
+
+  const nextBtn = event.target.closest('[data-wizard-next]');
+  if (nextBtn) {
+    goNext();
+    return;
+  }
+
+  const dotBtn = event.target.closest('[data-wizard-dot]');
+  if (dotBtn) {
+    setCurrentStep(dotBtn.dataset.wizardDot);
+    return;
+  }
+
+  const modeBtn = event.target.closest('[data-wizard-mode]');
+  if (modeBtn) {
+    setWizardMode(wizardMode === 'all' ? 'step' : 'all');
+    return;
+  }
 
   const doneBtn = event.target.closest('.step__done');
   if (doneBtn) {
@@ -563,21 +693,62 @@ function onStepsClick(event) {
     return;
   }
 
-  const toggleBtn = event.target.closest('.step__toggle');
-  if (toggleBtn) {
-    const stepEl = toggleBtn.closest('.step');
-    if (!stepEl) return;
-    const id = stepEl.dataset.step;
-    openStepId = openStepId === id ? null : id;
-    updateStepDom();
-    return;
-  }
-
   const pickDayBtn = event.target.closest('[data-pick-day]');
   if (pickDayBtn) {
     selectDay(Number(pickDayBtn.dataset.pickDay), { scroll: false });
-    focusStepToggle('consideracion');
+    setCurrentStep('consideracion');
   }
+}
+
+function initWizardGestures() {
+  if (!stepsEl) return;
+  let start = null;
+
+  stepsEl.addEventListener(
+    'touchstart',
+    (event) => {
+      if (wizardMode !== 'step' || event.touches.length !== 1) {
+        start = null;
+        return;
+      }
+      const touch = event.touches[0];
+      start = { x: touch.clientX, y: touch.clientY };
+    },
+    { passive: true },
+  );
+
+  stepsEl.addEventListener(
+    'touchend',
+    (event) => {
+      if (!start || wizardMode !== 'step') {
+        start = null;
+        return;
+      }
+      const origin = start;
+      start = null;
+
+      if (event.target.closest('details, button, a, input, textarea, select, .day-inline__buttons')) return;
+
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - origin.x;
+      const dy = touch.clientY - origin.y;
+
+      if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      if (dx < 0) goNext();
+      else goPrev();
+    },
+    { passive: true },
+  );
+
+  stepsEl.addEventListener('keydown', (event) => {
+    if (wizardMode !== 'step') return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+    if (document.querySelector('dialog[open]')) return;
+    event.preventDefault();
+    if (event.key === 'ArrowRight') goNext();
+    else goPrev();
+  });
 }
 
 function initGuide() {
@@ -596,16 +767,21 @@ function initGuide() {
     });
   }
 
-  if (stepsEl) stepsEl.addEventListener('click', onStepsClick);
+  if (stepsEl) {
+    stepsEl.addEventListener('click', onStepsClick);
+    initWizardGestures();
+  }
 
   if (resetNightBtn) {
     resetNightBtn.addEventListener('click', () => {
       delete state.completed[activeDay];
+      delete state.current[activeDay];
+      currentStepId = STEP_IDS[0];
       saveState();
       renderSteps();
       updateProgress();
       toast('Progreso de esta noche reiniciado');
-      window.requestAnimationFrame(() => focusStepToggle('cruz'));
+      window.requestAnimationFrame(() => focusStepTitle('cruz'));
     });
   }
 }
@@ -959,12 +1135,10 @@ function initCelebrate() {
     }
 
     selectDay(activeDay + 1, { scroll: false });
-    openStepId = 'cruz';
-    renderSteps();
-    updateProgress();
     window.requestAnimationFrame(() => {
-      scrollToEl(guideEl, 'start');
-      focusStepToggle('cruz');
+      const stage = $('#wizardStage');
+      scrollToEl(stage || guideEl, 'start');
+      focusStepTitle(currentStepId);
     });
   });
 
@@ -1150,7 +1324,9 @@ function initFooter() {
   if (resetAll) {
     resetAll.addEventListener('click', () => {
       state.completed = {};
+      state.current = {};
       state.lastDay = null;
+      currentStepId = STEP_IDS[0];
       saveState();
       renderSteps();
       updateProgress();
