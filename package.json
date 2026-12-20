@@ -1,0 +1,15 @@
+{
+  "name": "novena-aguinaldos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Novena de Aguinaldos paso a paso, con gozos y villancicos colombianos. Edición basada en la Novena Navideña Colanta 2023.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
