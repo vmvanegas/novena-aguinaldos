@@ -1,6 +1,6 @@
 # Novena de Aguinaldos · Paso a paso
 
-Web mobile-first para rezar la **Novena de Aguinaldos** del 16 al 24 de diciembre: guía interactiva noche por noche, las nueve consideraciones, los gozos, los villancicos y una breve historia de la tradición. Funciona sin conexión y se puede instalar en el celular.
+Web mobile-first para rezar la **Novena de Aguinaldos** del 16 al 24 de diciembre: los ocho pasos de cada noche, las nueve consideraciones, los gozos, enlaces a los villancicos en YouTube y una breve historia de la tradición. Funciona sin conexión y se puede instalar en el celular.
 
 **Sitio publicado:** https://vmvanegas.github.io/novena-aguinaldos/
 
@@ -9,21 +9,20 @@ Web mobile-first para rezar la **Novena de Aguinaldos** del 16 al 24 de diciembr
 ## Lo que incluye
 
 - **Portada** con ilustración SVG original del pesebre (María, José y el Niño bajo la estrella, con palmas de cera), estrellas y luces animadas.
-- **El orden, paso a paso**: ocho tarjetas que explican la estructura y llevan directo a cada paso de la guía.
-- **Guía interactiva**
+- **Guía de la noche**
   - Selector de las 9 noches (16–24 de diciembre). Si hoy cae en temporada, abre directamente el día de hoy.
-  - **Asistente paso a paso**: una pantalla por paso, con barra inferior fija (Anterior / Siguiente), indicador de pasos numerado, deslizamiento lateral y flechas del teclado. Al pulsar Siguiente se marca el paso como completado. Incluye el modo «Ver toda la noche» para leer los ocho pasos seguidos: señal de la cruz (+ acto de contrición opcional), oración para todos los días con 3 Glorias, consideración del día, oración a la Santísima Virgen con 3 Avemarías, oración a San José con Padrenuestro, Avemaría y Gloria, gozos, oración al Niño Jesús y villancicos.
+  - Los ocho pasos seguidos, cada uno rotulado «Paso N de 8»: señal de la cruz (+ acto de contrición opcional), oración para todos los días con 3 Glorias, consideración del día, oración a la Santísima Virgen con 3 Avemarías, oración a San José con Padrenuestro, Avemaría y Gloria, gozos, oración al Niño Jesús y villancicos. Cada paso se marca como completado con su botón de check.
   - Oraciones auxiliares desplegables (Padrenuestro, Avemaría, Gloria) para acompañar la oración.
-  - Progreso por noche (0–8 pasos) con anillo de avance, guardado en `localStorage`; se recuerda el último paso visto de cada noche. Celebración con confeti al completar una noche y paso automático a la siguiente.
-- **Gozos**: las 12 estrofas con su coro, tarjeta con la aspiración inicial y guía de uso (uno lee, todos responden).
-- **Villancicos**: los cuatro de la novena Colanta 2023 (*Tutaina*, *Antón*, *A la Nanita Nana* y *Vamos pastores, vamos*) más dos clásicos de diciembre (*Los peces en el río* y *Campana sobre campana*). Buscador sin acentos, letra en un panel a tamaño grande con control de tamaño de letra y navegación entre canciones.
+  - Progreso por noche (0–8 pasos) con anillo de avance, guardado en `localStorage`. Celebración con confeti al completar una noche y paso automático a la siguiente.
+  - Los **gozos** (12 estrofas con su coro y la aspiración inicial) se leen dentro del paso 6.
+- **Villancicos**: los cuatro de la novena Colanta 2023 (*Tutaina*, *Antón*, *A la Nanita Nana* y *Vamos pastores, vamos*) más dos clásicos de diciembre (*Los peces en el río* y *Campana sobre campana*). Cada tarjeta abre el villancico en la lista de YouTube; no se muestran letras en la página.
 - **Historia y fuente**: origen de la novena, atribución, enlace al PDF original y nota editorial.
 - **PWA**: manifest, iconos, service worker y caché offline. Si el navegador ofrece instalación, aparece el botón «Instalar».
 - **Accesibilidad**: HTML semántico, foco visible, foco gestionado al cambiar de paso, diálogos nativos, enlace «Saltar al contenido» y soporte de `prefers-reduced-motion`.
 
 ## Stack
 
-- **Vite 6** + **HTML, CSS y JavaScript vanilla** (sin framework): el contenido es estático y el peso se mantiene bajo (~70 KB de JS y ~49 KB de CSS antes de gzip).
+- **Vite 6** + **HTML, CSS y JavaScript vanilla** (sin framework): el contenido es estático y el peso se mantiene bajo (~58 KB de JS y ~36 KB de CSS antes de gzip).
 - **Fuentes locales** (sin peticiones a terceros): Fraunces (títulos, oraciones y gozos), Manrope (texto) y Caveat (acentos). Subconjunto latino en `src/assets/fonts/`.
 - **Ilustración propia** en SVG inline (`src/art/hero-pesebre.svg`), animada con CSS.
 - **Contenido centralizado** en `src/data.js`.
@@ -52,7 +51,7 @@ El sitio se publica automáticamente con GitHub Actions: cada `push` a `main` in
 ```
 novena-aguinaldos/
 ├─ .github/workflows/deploy.yml  # build y despliegue automático en GitHub Pages
-├─ index.html                 # marcado semántico, sprite de iconos y diálogos
+├─ index.html                 # marcado semántico, sprite de iconos y diálogo de celebración
 ├─ public/
 │  ├─ favicon.svg
 │  ├─ apple-touch-icon.png
@@ -88,7 +87,7 @@ novena-aguinaldos/
 
 **Títulos temáticos.** Los días 1 a 9 llevan títulos breves («El Verbo junto al Padre», «El sí de María»…) para facilitar la navegación; no aparecen en el folleto.
 
-**Villancicos.** Los cuatro primeros son los del folleto (con puntuación y alguna forma depurada, p. ej. «Le diré que me perdone»). Los dos restantes son clásicos populares añadidos. «El burrito sabanero», «Volvió Juanita», «Navidad negra», «Niño del alma», «Noche de paz» y «El tamborilero» se mencionan como sugerencias en la franja final, sin letra.
+**Villancicos.** Los cuatro primeros son los del folleto; los dos restantes son clásicos populares añadidos. Cada canción enlaza a su video dentro de la lista de YouTube «Villancicos Infantiles de Navidad» (Canticuentos); la página no reproduce letras.
 
 ## Créditos y fuentes
 

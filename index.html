@@ -37,12 +37,8 @@
         <path d="M18.6 15.2c.3 1.8 1.2 2.7 3 3-1.8.3-2.7 1.2-3 3-.3-1.8-1.2-2.7-3-3 1.8-.3 2.7-1.2 3-3Z" fill="currentColor" stroke="none" opacity=".72" />
       </symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.6 5 5 10-11.2" /></symbol>
-      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
       <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7" /></symbol>
-      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7" /></symbol>
       <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" /></symbol>
-      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7" /></symbol>
-      <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13" /><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01" /></symbol>
       <symbol id="i-book" viewBox="0 0 24 24">
         <path d="M12 6.6C10 4.8 7.3 4.2 4 4.5v13c3.3-.3 6 .3 8 2 2-1.7 4.7-2.3 8-2v-13c-3.3-.3-6 .3-8 2Zm0 0v13" />
       </symbol>
@@ -57,7 +53,6 @@
         <path d="M10 20v-6h4v6" />
       </symbol>
       <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
-      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></symbol>
       <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></symbol>
       <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 7.5h.01" /></symbol>
       <symbol id="i-calendar" viewBox="0 0 24 24">
@@ -80,17 +75,11 @@
         <path d="M15.2 21c.3-1.7 1.3-2.8 3.3-3.5M9 21c.2-1.3.9-2.1 2.2-2.7" />
       </symbol>
       <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 8c3-3 6-3 9 0s6 3 9 0M2 13c3-3 6-3 9 0s6 3 9 0M2 18c3-3 6-3 9 0s6 3 9 0" /></symbol>
-      <symbol id="i-sun" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-      </symbol>
       <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></symbol>
       <symbol id="i-external" viewBox="0 0 24 24">
         <path d="M14 4h6v6M20 4l-9 9" />
         <path d="M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5" />
       </symbol>
-      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.5 4.5 0 0 1 12 7.2 4.5 4.5 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z" /></symbol>
-      <symbol id="i-chevron-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m10 8 4 4-4 4" /></symbol>
     </svg>
 
     <!-- Barra superior -->
@@ -101,9 +90,7 @@
           <span class="brand__text"><strong>Novena</strong><span>de Aguinaldos</span></span>
         </a>
         <nav class="topnav" aria-label="Navegación principal">
-          <a href="#orden">El orden</a>
-          <a href="#novena">Guía</a>
-          <a href="#gozos">Gozos</a>
+          <a href="#novena">La novena</a>
           <a href="#villancicos">Villancicos</a>
           <a href="#historia">Historia</a>
         </nav>
@@ -143,9 +130,9 @@
                 <span>Comenzar la novena</span>
                 <svg class="icon"><use href="#i-arrow-down"></use></svg>
               </a>
-              <a class="btn btn--ghost-light btn--lg" href="#orden">
-                <svg class="icon"><use href="#i-info"></use></svg>
-                <span>¿Cómo se reza?</span>
+              <a class="btn btn--ghost-light btn--lg" href="#villancicos">
+                <svg class="icon"><use href="#i-music"></use></svg>
+                <span>Escuchar villancicos</span>
               </a>
             </div>
             <dl class="hero__stats" aria-label="La novena en cifras">
@@ -177,38 +164,10 @@
             <svg class="hero__doodle hero__doodle--two icon" aria-hidden="true"><use href="#i-star"></use></svg>
           </div>
         </div>
-        <a class="hero__scroll" href="#orden" aria-label="Bajar a conocer el orden de la novena">
-          <span>Descubre cómo se reza</span>
+        <a class="hero__scroll" href="#novena" aria-label="Bajar a rezar la novena">
+          <span>Empieza la novena</span>
           <svg class="icon"><use href="#i-arrow-down"></use></svg>
         </a>
-      </section>
-
-      <!-- EL ORDEN -->
-      <section class="section order" id="orden" aria-labelledby="orderTitle">
-        <div class="container">
-          <header class="section-head reveal">
-            <div>
-              <p class="eyebrow"><span class="eyebrow__line"></span>Antes de empezar</p>
-              <h2 class="section-title" id="orderTitle">El orden, <em>paso a paso</em></h2>
-            </div>
-            <p class="section-lead">
-              La novena tiene seis momentos fijos y una lectura que cambia cada noche. Toca cualquier paso para ir directo a él en la guía.
-            </p>
-          </header>
-
-          <ol class="order-grid" id="orderList" aria-label="Pasos de la Novena de Aguinaldos"></ol>
-
-          <aside class="order-note reveal" aria-label="Consejo para rezar la novena">
-            <span class="order-note__icon" aria-hidden="true"><svg class="icon"><use href="#i-star"></use></svg></span>
-            <div class="order-note__copy">
-              <strong>Lo único que cambia es la consideración del día.</strong>
-              <p>
-                Las oraciones a la Virgen y a San José van después de la lectura; los gozos se cantan entre todos y la oración al Niño Jesús cierra el momento de oración. Al final, los villancicos.
-              </p>
-            </div>
-            <a class="btn btn--primary" href="#novena">Ir a la guía <svg class="icon"><use href="#i-arrow-right"></use></svg></a>
-          </aside>
-        </div>
       </section>
 
       <!-- GUÍA PASO A PASO -->
@@ -216,7 +175,6 @@
         <div class="container">
           <header class="section-head section-head--light reveal">
             <div>
-              <p class="eyebrow eyebrow--gold"><span class="eyebrow__line"></span>La guía</p>
               <h2 class="section-title" id="guideTitle">Reza la noche <em>de hoy</em></h2>
             </div>
             <p class="section-lead">
@@ -224,7 +182,7 @@
             </p>
           </header>
 
-          <div class="guide-shell reveal">
+          <div class="guide-shell">
             <div class="guide-top">
               <div class="day-picker">
                 <div class="day-picker__head">
@@ -260,54 +218,6 @@
         </div>
       </section>
 
-      <!-- GOZOS -->
-      <section class="section gozos" id="gozos" aria-labelledby="gozosTitle">
-        <div class="container">
-          <div class="gozos__head">
-            <div class="reveal">
-              <p class="eyebrow eyebrow--cream"><span class="eyebrow__line"></span>Para cantar en familia</p>
-              <h2 class="section-title" id="gozosTitle">Gozos al <em>Niño Jesús</em></h2>
-              <p class="section-lead section-lead--light">
-                Doce estrofas y un mismo deseo: que venga a nuestras almas y no tarde tanto. Alguien lee la estrofa y todos responden el coro.
-              </p>
-            </div>
-            <figure class="gozos__card reveal" style="--delay: 120ms">
-              <span class="gozos__card-label">Todos</span>
-              <blockquote>
-                Dulce Jesús mío,<br />
-                mi Niño adorado,<br />
-                <strong>¡Ven a nuestras almas!</strong><br />
-                <strong>¡Ven, no tardes tanto!</strong>
-              </blockquote>
-              <figcaption>Aspiración para la venida del Niño Dios</figcaption>
-              <span class="gozos__card-star" aria-hidden="true"><svg class="icon"><use href="#i-star"></use></svg></span>
-            </figure>
-          </div>
-
-          <div class="gozos__howto reveal">
-            <div class="gozos__howto-step">
-              <span>1</span>
-              <p><strong>Uno lee</strong> la estrofa en voz alta.</p>
-            </div>
-            <div class="gozos__howto-step">
-              <span>2</span>
-              <p><strong>Todos responden</strong> el coro con alegría.</p>
-            </div>
-            <button class="btn btn--cream" id="gozosRezarBtn" type="button">
-              <svg class="icon"><use href="#i-music"></use></svg>
-              <span>Rezar los gozos paso a paso</span>
-            </button>
-          </div>
-
-          <div class="gozos-grid" id="gozosGrid"></div>
-
-          <div class="gozos__foot reveal">
-            <p>Doce estrofas. Un mismo deseo.</p>
-            <a class="btn btn--outline-light" href="#novena"><svg class="icon"><use href="#i-arrow-up"></use></svg>Volver a la guía</a>
-          </div>
-        </div>
-      </section>
-
       <!-- VILLANCICOS -->
       <section class="section songs" id="villancicos" aria-labelledby="songsTitle">
         <div class="container">
@@ -317,32 +227,21 @@
               <h2 class="section-title" id="songsTitle">Villancicos <em>colombianos</em></h2>
             </div>
             <p class="section-lead">
-              Los cuatro villancicos de la novena Colanta 2023 y dos clásicos que nunca faltan en diciembre. Toca una canción para leer su letra en grande.
+              Los cuatro villancicos de la novena Colanta 2023 y dos clásicos que nunca faltan en diciembre. Elige uno para escucharlo en YouTube.
             </p>
           </header>
 
-          <div class="songs-toolbar reveal">
-            <label class="search" for="songSearch">
-              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
-              <input id="songSearch" type="search" placeholder="Buscar villancico…" aria-label="Buscar villancico por título o letra" autocomplete="off" spellcheck="false" />
-            </label>
-            <span class="songs-count" id="songsCount" role="status"></span>
-          </div>
-
           <div class="songs-grid" id="songsGrid"></div>
 
-          <div class="songs-empty" id="songsEmpty" hidden>
-            <span class="songs-empty__icon" aria-hidden="true"><svg class="icon"><use href="#i-music"></use></svg></span>
-            <strong>No encontramos ese villancico.</strong>
-            <p>Prueba con «Tutaina», «Antón» o «pastores».</p>
-            <button class="btn btn--dark" id="clearSearch" type="button">Ver todos</button>
-          </div>
-
-          <div class="more-songs reveal">
-            <span class="more-songs__label">También suenan en las novenas</span>
-            <div class="marquee">
-              <div class="marquee__track" id="moreSongsTrack"></div>
+          <div class="songs-playlist reveal">
+            <div>
+              <strong>La lista completa</strong>
+              <p>Estos villancicos y más clásicos de diciembre, en una sola lista de YouTube.</p>
             </div>
+            <a class="btn btn--dark" id="playlistLink" href="https://www.youtube.com/playlist?list=PLGKj0hRZ3wq4" target="_blank" rel="noopener noreferrer">
+              <svg class="icon"><use href="#i-external"></use></svg>
+              <span>Abrir la lista en YouTube</span>
+            </a>
           </div>
         </div>
       </section>
@@ -422,15 +321,8 @@
           <nav class="footer__nav" aria-label="Enlaces del pie de página">
             <div>
               <span>La novena</span>
-              <a href="#orden">El orden</a>
-              <a href="#novena">Guía paso a paso</a>
-              <a href="#gozos">Gozos</a>
-            </div>
-            <div>
-              <span>Para cantar</span>
+              <a href="#novena">Paso a paso</a>
               <a href="#villancicos">Villancicos</a>
-              <button type="button" class="linkbtn linkbtn--light" data-song-open="tutaina">Tutaina</button>
-              <button type="button" class="linkbtn linkbtn--light" data-song-open="anton">Antón</button>
             </div>
             <div>
               <span>Más</span>
@@ -460,40 +352,10 @@
       <a class="dock__item" href="#novena" data-section="novena">
         <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg><span>Novena</span>
       </a>
-      <a class="dock__item" href="#gozos" data-section="gozos">
-        <svg class="icon" aria-hidden="true"><use href="#i-music"></use></svg><span>Gozos</span>
-      </a>
       <a class="dock__item" href="#villancicos" data-section="villancicos">
         <svg class="icon" aria-hidden="true"><use href="#i-drum"></use></svg><span>Villancicos</span>
       </a>
     </nav>
-
-    <!-- Modal de letra de villancicos -->
-    <dialog class="sheet" id="songDialog" aria-labelledby="songDialogTitle">
-      <div class="sheet__inner">
-        <header class="sheet__head">
-          <div class="sheet__heading">
-            <span class="sheet__eyebrow" id="songDialogMeta">Villancico tradicional</span>
-            <h2 id="songDialogTitle">Tutaina</h2>
-          </div>
-          <div class="sheet__tools">
-            <div class="font-tools" role="group" aria-label="Tamaño de la letra">
-              <button type="button" id="fontDown" aria-label="Reducir tamaño de la letra">A−</button>
-              <button type="button" id="fontUp" aria-label="Aumentar tamaño de la letra">A+</button>
-            </div>
-            <button type="button" class="icon-btn" id="songDialogClose" aria-label="Cerrar letra">
-              <svg class="icon"><use href="#i-close"></use></svg>
-            </button>
-          </div>
-        </header>
-        <div class="sheet__body" id="songDialogBody" tabindex="-1"></div>
-        <footer class="sheet__foot">
-          <button type="button" class="btn btn--text" id="songPrev"><svg class="icon"><use href="#i-arrow-left"></use></svg><span>Anterior</span></button>
-          <span class="sheet__position" id="songPosition">1 / 6</span>
-          <button type="button" class="btn btn--text" id="songNext"><span>Siguiente</span><svg class="icon"><use href="#i-arrow-right"></use></svg></button>
-        </footer>
-      </div>
-    </dialog>
 
     <!-- Modal de noche completada -->
     <dialog class="celebrate" id="celebrateDialog" aria-labelledby="celebrateTitle">

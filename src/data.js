@@ -117,58 +117,6 @@ export const STEPS = [
 
 export const STEPS_BY_ID = Object.fromEntries(STEPS.map((step, index) => [step.id, { ...step, index }]));
 
-export const ORDER = [
-  {
-    step: 'cruz',
-    title: 'Señal de la cruz',
-    text: 'Empieza con la señal de la cruz y, si lo deseas, con un acto de contrición.',
-    badge: 'Para abrir',
-  },
-  {
-    step: 'diaria',
-    title: 'Oración para todos los días',
-    text: 'La misma cada noche. Al terminar se reza tres veces el Gloria al Padre.',
-    badge: 'Siempre',
-  },
-  {
-    step: 'consideracion',
-    title: 'Consideración del día',
-    text: 'La lectura que corresponde a la fecha. Es lo único que cambia de una noche a otra.',
-    badge: 'Cambia cada día',
-    highlight: true,
-  },
-  {
-    step: 'virgen',
-    title: 'Oración a la Santísima Virgen María',
-    text: 'Se reza seguida de tres Avemarías, según la edición Colanta 2023.',
-    badge: 'Siempre',
-  },
-  {
-    step: 'jose',
-    title: 'Oración a San José',
-    text: 'Se reza un Padre Nuestro, un Ave María y un Gloria al Padre.',
-    badge: 'Siempre',
-  },
-  {
-    step: 'gozos',
-    title: 'Gozos al Niño Jesús',
-    text: 'Uno lee la estrofa y todos responden el coro. Son doce estrofas.',
-    badge: 'Se canta',
-  },
-  {
-    step: 'nino',
-    title: 'Oración al Niño Jesús',
-    text: 'El «Acordaos»: el momento para presentar las peticiones de cada uno.',
-    badge: 'Siempre',
-  },
-  {
-    step: 'villancicos',
-    title: 'Villancicos y cierre',
-    text: 'Se canta en familia y se comparte la mesa. La novena se vuelve fiesta.',
-    badge: 'Para cerrar',
-  },
-];
-
 export const DAYS = [
   {
     day: 1,
@@ -351,9 +299,16 @@ export const GOZOS = {
   ],
 };
 
-// Villancicos: los cuatro que trae el folleto Colanta 2023 (Antón, A la Nanita
-// Nana, Tutaina y Vamos pastores, vamos) más dos clásicos tradicionales que
-// se cantan en las novenas colombianas.
+// Villancicos: los cuatro del folleto Colanta 2023 (Tutaina, Antón, A la
+// Nanita Nana y Vamos pastores, vamos) más dos clásicos de diciembre.
+// Cada canción abre la lista de YouTube en su video correspondiente.
+const PLAYLIST_ID = 'PLGKj0hRZ3wq4';
+
+const youtube = (video, index) =>
+  `https://www.youtube.com/watch?v=${video}&list=${PLAYLIST_ID}&index=${index}`;
+
+export const PLAYLIST_URL = `https://www.youtube.com/playlist?list=${PLAYLIST_ID}`;
+
 export const SONGS = [
   {
     id: 'tutaina',
@@ -363,76 +318,8 @@ export const SONGS = [
     origin: 'De la novena Colanta',
     cover: 'emerald',
     icon: 'star',
-    excerpt: 'Los pastores de Belén vienen a adorar al Niño…',
-    blocks: [
-      {
-        label: 'Estribillo',
-        chorus: true,
-        lines: [
-          'Tutaina tuturumá,',
-          'tutaina tuturumaina,',
-          'tutaina tuturumá, turumá,',
-          'tutaina tuturumaina.',
-        ],
-      },
-      {
-        label: 'Estrofa 1',
-        lines: [
-          'Los pastores de Belén',
-          'vienen a adorar al Niño;',
-          'la Virgen y San José',
-          'los reciben con cariño.',
-        ],
-      },
-      {
-        label: 'Estribillo',
-        chorus: true,
-        lines: [
-          'Tutaina tuturumá,',
-          'tutaina tuturumaina,',
-          'tutaina tuturumá, turumá,',
-          'tutaina tuturumaina.',
-        ],
-      },
-      {
-        label: 'Estrofa 2',
-        lines: [
-          'Tres reyes vienen también',
-          'con incienso, mirra y oro',
-          'a ofrendar a Dios su bien',
-          'como el más grande tesoro.',
-        ],
-      },
-      {
-        label: 'Estribillo',
-        chorus: true,
-        lines: [
-          'Tutaina tuturumá,',
-          'tutaina tuturumaina,',
-          'tutaina tuturumá, turumá,',
-          'tutaina tuturumaina.',
-        ],
-      },
-      {
-        label: 'Estrofa 3',
-        lines: [
-          'Vamos todos a cantar',
-          'con amor y alegría,',
-          'porque acaba de llegar',
-          'de los cielos el Mesías.',
-        ],
-      },
-      {
-        label: 'Estribillo',
-        chorus: true,
-        lines: [
-          'Tutaina tuturumá,',
-          'tutaina tuturumaina,',
-          'tutaina tuturumá, turumá,',
-          'tutaina tuturumaina.',
-        ],
-      },
-    ],
+    excerpt: 'Los pastores de Belén vienen a adorar al Niño.',
+    url: youtube('WI2-bvd0mxM', 20),
   },
   {
     id: 'anton',
@@ -442,60 +329,8 @@ export const SONGS = [
     origin: 'De la novena Colanta',
     cover: 'terracotta',
     icon: 'drum',
-    excerpt: 'Antón tiruriruriru, Antón tirulirurá…',
-    blocks: [
-      {
-        label: 'Estribillo',
-        chorus: true,
-        lines: [
-          'Antón tiruriruriru,',
-          'Antón tirulirurá,',
-          'Antón tiruriruriru,',
-          'Antón tirulirurá.',
-          'Jesús al pesebre vamos a adorar. (bis)',
-        ],
-      },
-      {
-        label: 'Estrofa 1',
-        lines: [
-          'Duérmete, niño chiquito,',
-          'que la noche viene ya;',
-          'cierra pronto tus ojitos,',
-          'que el viento te arrullará.',
-        ],
-      },
-      {
-        label: 'Estribillo',
-        chorus: true,
-        lines: [
-          'Antón tiruriruriru,',
-          'Antón tirulirurá,',
-          'Antón tiruriruriru,',
-          'Antón tirulirurá.',
-          'Jesús al pesebre vamos a adorar. (bis)',
-        ],
-      },
-      {
-        label: 'Estrofa 2',
-        lines: [
-          'Duérmete, niño chiquito,',
-          'que tu madre velará;',
-          'cierra pronto tus ojitos,',
-          'porque la entristecerás.',
-        ],
-      },
-      {
-        label: 'Estribillo',
-        chorus: true,
-        lines: [
-          'Antón tiruriruriru,',
-          'Antón tirulirurá,',
-          'Antón tiruriruriru,',
-          'Antón tirulirurá.',
-          'Jesús al pesebre vamos a adorar. (bis)',
-        ],
-      },
-    ],
+    excerpt: 'Antón tiruriruriru, Antón tirulirurá.',
+    url: youtube('19H5_3-UvAQ', 15),
   },
   {
     id: 'nanita',
@@ -505,63 +340,8 @@ export const SONGS = [
     origin: 'De la novena Colanta',
     cover: 'midnight',
     icon: 'moon',
-    excerpt: 'A la nanita nana, nanita nana, nanita ea…',
-    blocks: [
-      {
-        label: 'Estribillo',
-        chorus: true,
-        lines: [
-          'A la nanita nana, nanita nana,',
-          'nanita ea, mi Jesús tiene sueño,',
-          'bendito sea, bendito sea.',
-        ],
-      },
-      {
-        label: 'Estrofa 1',
-        lines: [
-          'Fuentecilla que corres clara y sonora,',
-          'ruiseñor que en la selva cantando lloras,',
-          'calla mientras la cuna se balancea:',
-          'a la nanita nana, nanita ea.',
-        ],
-      },
-      {
-        label: 'Estribillo',
-        chorus: true,
-        lines: [
-          'A la nanita nana, nanita nana,',
-          'nanita ea, mi Jesús tiene sueño,',
-          'bendito sea, bendito sea.',
-        ],
-      },
-      {
-        label: 'Estrofa 2',
-        lines: [
-          'Manojito de rosas y de alelíes,',
-          '¿qué es lo que estás soñando que te sonríes?',
-          '¿Cuáles son tus sueños? Dilo, alma mía;',
-          'más, ¿qué es lo que murmuras? Eucaristía.',
-        ],
-      },
-      {
-        label: 'Estribillo',
-        chorus: true,
-        lines: [
-          'A la nanita nana, nanita nana,',
-          'nanita ea, mi Jesús tiene sueño,',
-          'bendito sea, bendito sea.',
-        ],
-      },
-      {
-        label: 'Estrofa 3',
-        lines: [
-          'Pajaritos y fuentes, auras y brisas,',
-          'respetad ese sueño y esas sonrisas,',
-          'callad mientras la cuna se balancea,',
-          'que el Niño está soñando. ¡Bendito sea!',
-        ],
-      },
-    ],
+    excerpt: 'A la nanita nana, nanita nana, nanita ea.',
+    url: youtube('xy6Im3UChBU', 11),
   },
   {
     id: 'pastores',
@@ -571,77 +351,8 @@ export const SONGS = [
     origin: 'De la novena Colanta',
     cover: 'gold',
     icon: 'palm',
-    excerpt: 'Vamos, pastores, vamos, vamos a Belén…',
-    blocks: [
-      {
-        label: 'Estribillo',
-        chorus: true,
-        lines: [
-          'Vamos, pastores, vamos,',
-          'vamos a Belén,',
-          'a ver en aquel Niño',
-          'la gloria del Edén.',
-        ],
-      },
-      {
-        label: 'Estrofa 1',
-        lines: [
-          'Ese precioso Niño',
-          'yo me muero por él;',
-          'sus ojitos me encantan,',
-          'su boquita también.',
-        ],
-      },
-      {
-        label: 'Estrofa 2',
-        repeat: true,
-        lines: [
-          'El padre lo acaricia,',
-          'la madre mira en él,',
-          'y los dos, extasiados,',
-          'contemplan a aquel ser.',
-        ],
-      },
-      {
-        label: 'Estribillo',
-        chorus: true,
-        lines: [
-          'Vamos, pastores, vamos,',
-          'vamos a Belén,',
-          'a ver en aquel Niño',
-          'la gloria del Edén.',
-        ],
-      },
-      {
-        label: 'Estrofa 3',
-        lines: [
-          'Yo, pobre pastorcillo,',
-          'al Niño le diré,',
-          'no la buenaventura:',
-          'eso no puede ser.',
-        ],
-      },
-      {
-        label: 'Estrofa 4',
-        repeat: true,
-        lines: [
-          'Le diré que me perdone',
-          'lo mucho que pequé,',
-          'y en la mansión eterna',
-          'un ladito me dé.',
-        ],
-      },
-      {
-        label: 'Estribillo',
-        chorus: true,
-        lines: [
-          'Vamos, pastores, vamos,',
-          'vamos a Belén,',
-          'a ver en aquel Niño',
-          'la gloria del Edén.',
-        ],
-      },
-    ],
+    excerpt: 'Vamos, pastores, vamos, vamos a Belén.',
+    url: youtube('DQ8QWZD82DQ', 10),
   },
   {
     id: 'peces',
@@ -651,57 +362,8 @@ export const SONGS = [
     origin: 'Clásico de diciembre',
     cover: 'teal',
     icon: 'wave',
-    excerpt: 'Pero mira cómo beben los peces en el río…',
-    blocks: [
-      {
-        label: 'Estribillo',
-        chorus: true,
-        lines: [
-          'Pero mira cómo beben los peces en el río,',
-          'pero mira cómo beben por ver al Dios nacido.',
-          'Beben y beben y vuelven a beber,',
-          'los peces en el río por ver a Dios nacer.',
-        ],
-      },
-      {
-        label: 'Estrofa 1',
-        lines: [
-          'La Virgen se está peinando',
-          'entre cortina y cortina;',
-          'los cabellos son de oro',
-          'y el peine de plata fina.',
-        ],
-      },
-      {
-        label: 'Estribillo',
-        chorus: true,
-        lines: [
-          'Pero mira cómo beben los peces en el río,',
-          'pero mira cómo beben por ver al Dios nacido.',
-          'Beben y beben y vuelven a beber,',
-          'los peces en el río por ver a Dios nacer.',
-        ],
-      },
-      {
-        label: 'Estrofa 2',
-        lines: [
-          'La Virgen está lavando',
-          'y tendiendo en el romero;',
-          'los pajarillos cantando',
-          'y el romero floreciendo.',
-        ],
-      },
-      {
-        label: 'Estribillo',
-        chorus: true,
-        lines: [
-          'Pero mira cómo beben los peces en el río,',
-          'pero mira cómo beben por ver al Dios nacido.',
-          'Beben y beben y vuelven a beber,',
-          'los peces en el río por ver a Dios nacer.',
-        ],
-      },
-    ],
+    excerpt: 'Pero mira cómo beben los peces en el río.',
+    url: youtube('zH2QWb5O6vU', 2),
   },
   {
     id: 'campana',
@@ -711,80 +373,7 @@ export const SONGS = [
     origin: 'Clásico de diciembre',
     cover: 'rose',
     icon: 'bell',
-    excerpt: 'Campana sobre campana, y sobre campana una…',
-    blocks: [
-      {
-        label: 'Estribillo',
-        chorus: true,
-        lines: [
-          'Belén, campanas de Belén,',
-          'que los ángeles tocan,',
-          '¿qué nuevas me traéis?',
-        ],
-      },
-      {
-        label: 'Estrofa 1',
-        lines: [
-          'Campana sobre campana,',
-          'y sobre campana una,',
-          'asómate a la ventana,',
-          'verás al Niño en la cuna.',
-        ],
-      },
-      {
-        label: 'Estribillo',
-        chorus: true,
-        lines: [
-          'Belén, campanas de Belén,',
-          'que los ángeles tocan,',
-          '¿qué nuevas me traéis?',
-        ],
-      },
-      {
-        label: 'Estrofa 2',
-        lines: [
-          'Recogido tu rebaño,',
-          '¿a dónde vas, pastorcito?',
-          '—Voy a llevar al portal',
-          'requesón, manteca y vino.',
-        ],
-      },
-      {
-        label: 'Estribillo',
-        chorus: true,
-        lines: [
-          'Belén, campanas de Belén,',
-          'que los ángeles tocan,',
-          '¿qué nuevas me traéis?',
-        ],
-      },
-      {
-        label: 'Estrofa 3',
-        lines: [
-          'Campana sobre campana,',
-          'y sobre campana tres,',
-          'en una cruz a lo lejos',
-          'verás al Niño nacer.',
-        ],
-      },
-      {
-        label: 'Estribillo',
-        chorus: true,
-        lines: [
-          'Belén, campanas de Belén,',
-          'que los ángeles tocan,',
-          '¿qué nuevas me traéis?',
-        ],
-      },
-    ],
+    excerpt: 'Campana sobre campana, y sobre campana una.',
+    url: youtube('IhO3Y1unYGE', 3),
   },
-];
-
-export const MORE_SONGS = [
-  'El burrito sabanero',
-  'Volvió Juanita',
-  'Navidad negra',
-  'Niño del alma',
-  'Noche de paz',
-  'El tamborilero',
 ];
