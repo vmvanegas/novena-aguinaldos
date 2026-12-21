@@ -1349,6 +1349,71 @@ svg {
   padding: 16px 2px 22px;
 }
 
+.step__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 2px 14px;
+  border-top: 1px solid rgba(251, 244, 230, 0.08);
+}
+
+.step__navbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    transform 0.2s var(--ease-out),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    filter 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.step__navbtn .icon {
+  font-size: 1rem;
+}
+
+.step__navbtn--ghost {
+  border-color: rgba(251, 244, 230, 0.16);
+  background: rgba(251, 244, 230, 0.04);
+  color: var(--cream-50);
+}
+
+.step__navbtn--ghost:hover:not(:disabled) {
+  background: rgba(251, 244, 230, 0.1);
+}
+
+.step__navbtn--ghost:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.step__navbtn--primary {
+  margin-left: auto;
+  background: linear-gradient(140deg, #f4cd80, var(--gold));
+  color: #1c1407;
+  box-shadow: 0 10px 24px -12px rgba(231, 180, 85, 0.85);
+}
+
+.step__navbtn--primary:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.step__navbtn--primary:active {
+  transform: translateY(0);
+}
+
 @media (min-width: 560px) {
   .step {
     padding: 8px 18px 2px;
@@ -1360,6 +1425,10 @@ svg {
 
   .step__body {
     padding: 18px 8px 26px;
+  }
+
+  .step__nav {
+    padding: 12px 8px 14px;
   }
 }
 

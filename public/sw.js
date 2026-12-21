@@ -4,7 +4,7 @@
    - Recursos estáticos del mismo origen: caché primero + actualización en segundo plano.
 */
 
-const CACHE_NAME = 'novena-aguinaldos-v2';
+const CACHE_NAME = 'novena-aguinaldos-v3';
 const CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './favicon.svg', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {

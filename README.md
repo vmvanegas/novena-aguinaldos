@@ -11,7 +11,7 @@ Web mobile-first para rezar la **Novena de Aguinaldos** del 16 al 24 de diciembr
 - **Portada** con ilustración SVG original del pesebre (María, José y el Niño bajo la estrella, con palmas de cera), estrellas y luces animadas.
 - **Guía de la noche**
   - Selector de las 9 noches (16–24 de diciembre). Si hoy cae en temporada, abre directamente el día de hoy.
-  - Los ocho pasos seguidos, cada uno rotulado «Paso N de 8»: señal de la cruz (+ acto de contrición opcional), oración para todos los días con 3 Glorias, consideración del día, oración a la Santísima Virgen con 3 Avemarías, oración a San José con Padrenuestro, Avemaría y Gloria, gozos, oración al Niño Jesús y villancicos. Cada paso se marca como completado con su botón de check.
+  - Los ocho pasos seguidos, cada uno rotulado «Paso N de 8»: señal de la cruz (+ acto de contrición opcional), oración para todos los días con 3 Glorias, consideración del día, oración a la Santísima Virgen con 3 Avemarías, oración a San José con Padrenuestro, Avemaría y Gloria, gozos, oración al Niño Jesús y villancicos. Cada paso se marca como completado con su botón de check; los botones **Anterior** y **Siguiente** llevan al paso contiguo y Siguiente marca el paso actual como completado.
   - Oraciones auxiliares desplegables (Padrenuestro, Avemaría, Gloria) para acompañar la oración.
   - Progreso por noche (0–8 pasos) con anillo de avance, guardado en `localStorage`. Celebración con confeti al completar una noche y paso automático a la siguiente.
   - Los **gozos** (12 estrofas con su coro y la aspiración inicial) se leen dentro del paso 6.

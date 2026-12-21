@@ -374,6 +374,15 @@ function stepArticle(step, index) {
       <div class="step__body">
         ${stepContent(step.id)}
       </div>
+      <footer class="step__nav">
+        <button class="step__navbtn step__navbtn--ghost" type="button" data-step-prev="${step.id}"
+          ${index === 0 ? 'disabled' : ''}>
+          ${icon('arrow-left')}<span>Anterior</span>
+        </button>
+        <button class="step__navbtn step__navbtn--primary" type="button" data-step-next="${step.id}">
+          <span>${index === TOTAL_STEPS - 1 ? 'Terminar' : 'Siguiente'}</span>${icon('arrow-right')}
+        </button>
+      </footer>
     </article>`;
 }
 
@@ -464,8 +473,42 @@ function toggleDone(stepId) {
   toast(`«${step?.title || 'Paso'}» completado`);
 }
 
+function goNextFrom(stepId) {
+  const index = STEP_IDS.indexOf(stepId);
+  if (index < 0) return;
+
+  if (!completedFor(activeDay).includes(stepId)) toggleDone(stepId);
+
+  if (index < TOTAL_STEPS - 1) {
+    goToStep(STEP_IDS[index + 1]);
+    return;
+  }
+
+  if (!isNightComplete(activeDay)) {
+    const missing = TOTAL_STEPS - completedFor(activeDay).length;
+    toast(`Faltan ${missing} ${missing === 1 ? 'paso' : 'pasos'} por completar.`);
+  }
+}
+
+function goPrevFrom(stepId) {
+  const index = STEP_IDS.indexOf(stepId);
+  if (index > 0) goToStep(STEP_IDS[index - 1]);
+}
+
 function onStepsClick(event) {
   if (!stepsEl) return;
+
+  const prevBtn = event.target.closest('[data-step-prev]');
+  if (prevBtn) {
+    goPrevFrom(prevBtn.dataset.stepPrev);
+    return;
+  }
+
+  const nextBtn = event.target.closest('[data-step-next]');
+  if (nextBtn) {
+    goNextFrom(nextBtn.dataset.stepNext);
+    return;
+  }
 
   const doneBtn = event.target.closest('.step__done');
   if (doneBtn) {
