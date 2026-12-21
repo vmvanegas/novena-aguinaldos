@@ -160,8 +160,19 @@ const progressPctEl = $('#progressPct');
 const progressTitleEl = $('#progressTitle');
 const progressSubEl = $('#progressSub');
 const resetNightBtn = $('#resetNight');
+const stepPrevBtn = $('#stepPrev');
+const stepNextBtn = $('#stepNext');
+const stepNextLabel = $('#stepNextLabel');
+const stepNavMid = $('#stepNavMid');
 
 let activeDay = isSeason ? todayDay : state.lastDay || 1;
+
+function firstIncompleteStep(day) {
+  const done = completedFor(day);
+  return (STEPS.find((step) => !done.includes(step.id)) || STEPS[0]).id;
+}
+
+let currentStepId = firstIncompleteStep(activeDay);
 
 /* ---------- Selector de día ---------- */
 
@@ -209,6 +220,7 @@ function selectDay(dayNumber, { scroll = true } = {}) {
   const next = clamp(Number(dayNumber) || 1, 1, DAYS.length);
   activeDay = next;
   state.lastDay = activeDay;
+  currentStepId = firstIncompleteStep(activeDay);
   saveState();
   syncDayButtons();
   renderSteps();
@@ -354,9 +366,10 @@ function stepContent(id) {
 
 function stepArticle(step, index) {
   const done = completedFor(activeDay).includes(step.id);
+  const isCurrent = step.id === currentStepId;
 
   return `
-    <article class="step${done ? ' is-done' : ''}"
+    <article class="step${done ? ' is-done' : ''}${isCurrent ? ' is-current' : ''}"
       data-step="${step.id}" id="paso-${step.id}">
       <header class="step__head">
         <span class="step__num" aria-hidden="true">${pad(index + 1)}</span>
@@ -374,21 +387,13 @@ function stepArticle(step, index) {
       <div class="step__body">
         ${stepContent(step.id)}
       </div>
-      <footer class="step__nav">
-        <button class="step__navbtn step__navbtn--ghost" type="button" data-step-prev="${step.id}"
-          ${index === 0 ? 'disabled' : ''}>
-          ${icon('arrow-left')}<span>Anterior</span>
-        </button>
-        <button class="step__navbtn step__navbtn--primary" type="button" data-step-next="${step.id}">
-          <span>${index === TOTAL_STEPS - 1 ? 'Terminar' : 'Siguiente'}</span>${icon('arrow-right')}
-        </button>
-      </footer>
     </article>`;
 }
 
 function renderSteps() {
   if (!stepsEl) return;
   stepsEl.innerHTML = STEPS.map((step, index) => stepArticle(step, index)).join('');
+  syncStepNav();
 }
 
 function focusStepTitle(stepId) {
@@ -396,8 +401,51 @@ function focusStepTitle(stepId) {
   if (title) title.focus({ preventScroll: true });
 }
 
+/* ---------- Barra flotante de pasos ---------- */
+
+function syncStepNav() {
+  const index = Math.max(0, STEP_IDS.indexOf(currentStepId));
+  if (stepPrevBtn) stepPrevBtn.disabled = index === 0;
+  if (stepNextLabel) stepNextLabel.textContent = index === TOTAL_STEPS - 1 ? 'Terminar' : 'Siguiente';
+  if (stepNavMid) stepNavMid.innerHTML = `${index + 1}<i>/${TOTAL_STEPS}</i>`;
+}
+
+function setCurrentStep(stepId) {
+  if (!STEP_IDS.includes(stepId)) return;
+  if (stepId !== currentStepId) {
+    currentStepId = stepId;
+    $$('.step', stepsEl || document).forEach((stepEl) => {
+      stepEl.classList.toggle('is-current', stepEl.dataset.step === currentStepId);
+    });
+  }
+  syncStepNav();
+}
+
+function updateCurrentFromScroll() {
+  if (!stepsEl) return;
+  // Línea de lectura: por debajo del encabezado y del ancla de los pasos
+  // (scroll-padding 84px + scroll-margin 80px = 164px, más un margen).
+  const probe = 176;
+  const first = stepsEl.querySelector('.step');
+  if (!first) return;
+
+  let candidate = first.dataset.step;
+  if (first.getBoundingClientRect().top <= probe) {
+    $$('.step', stepsEl).forEach((stepEl) => {
+      if (stepEl.getBoundingClientRect().top <= probe) candidate = stepEl.dataset.step;
+    });
+  }
+
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+    candidate = STEP_IDS[TOTAL_STEPS - 1];
+  }
+
+  setCurrentStep(candidate);
+}
+
 function goToStep(stepId, { focus = true } = {}) {
   if (!STEP_IDS.includes(stepId)) return;
+  setCurrentStep(stepId);
   const target = stepsEl?.querySelector(`#paso-${stepId}`);
   if (!target) return;
   scrollToEl(target, 'start');
@@ -498,18 +546,6 @@ function goPrevFrom(stepId) {
 function onStepsClick(event) {
   if (!stepsEl) return;
 
-  const prevBtn = event.target.closest('[data-step-prev]');
-  if (prevBtn) {
-    goPrevFrom(prevBtn.dataset.stepPrev);
-    return;
-  }
-
-  const nextBtn = event.target.closest('[data-step-next]');
-  if (nextBtn) {
-    goNextFrom(nextBtn.dataset.stepNext);
-    return;
-  }
-
   const doneBtn = event.target.closest('.step__done');
   if (doneBtn) {
     const stepEl = doneBtn.closest('.step');
@@ -542,9 +578,25 @@ function initGuide() {
 
   if (stepsEl) stepsEl.addEventListener('click', onStepsClick);
 
+  if (stepPrevBtn) stepPrevBtn.addEventListener('click', () => goPrevFrom(currentStepId));
+  if (stepNextBtn) stepNextBtn.addEventListener('click', () => goNextFrom(currentStepId));
+
+  let spyFrame = 0;
+  const requestStepSpy = () => {
+    if (spyFrame) return;
+    spyFrame = window.requestAnimationFrame(() => {
+      spyFrame = 0;
+      updateCurrentFromScroll();
+    });
+  };
+  window.addEventListener('scroll', requestStepSpy, { passive: true });
+  window.addEventListener('resize', requestStepSpy, { passive: true });
+  requestStepSpy();
+
   if (resetNightBtn) {
     resetNightBtn.addEventListener('click', () => {
       delete state.completed[activeDay];
+      currentStepId = STEP_IDS[0];
       saveState();
       renderSteps();
       updateProgress();
@@ -881,6 +933,7 @@ function initFooter() {
     resetAll.addEventListener('click', () => {
       state.completed = {};
       state.lastDay = null;
+      currentStepId = STEP_IDS[0];
       saveState();
       renderSteps();
       updateProgress();
