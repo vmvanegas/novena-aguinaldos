@@ -1332,6 +1332,10 @@ svg {
   scroll-margin-top: calc(68px + 12px);
 }
 
+.step[hidden] {
+  display: none;
+}
+
 .step__head {
   display: flex;
   align-items: flex-start;

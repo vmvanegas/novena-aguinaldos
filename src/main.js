@@ -151,7 +151,6 @@ function initHero() {
    Guía paso a paso
    ========================================================================== */
 
-const guideEl = $('#novena');
 const stepsEl = $('#steps');
 const dayScroller = $('#dayScroller');
 const dayCurrentEl = $('#dayCurrent');
@@ -370,7 +369,7 @@ function stepArticle(step, index) {
 
   return `
     <article class="step${done ? ' is-done' : ''}${isCurrent ? ' is-current' : ''}"
-      data-step="${step.id}" id="paso-${step.id}">
+      data-step="${step.id}" id="paso-${step.id}"${isCurrent ? '' : ' hidden'}>
       <header class="step__head">
         <span class="step__num" aria-hidden="true">${pad(index + 1)}</span>
         <span class="step__titles">
@@ -393,7 +392,7 @@ function stepArticle(step, index) {
 function renderSteps() {
   if (!stepsEl) return;
   stepsEl.innerHTML = STEPS.map((step, index) => stepArticle(step, index)).join('');
-  syncStepNav();
+  setCurrentStep(currentStepId);
 }
 
 function focusStepTitle(stepId) {
@@ -412,35 +411,14 @@ function syncStepNav() {
 
 function setCurrentStep(stepId) {
   if (!STEP_IDS.includes(stepId)) return;
-  if (stepId !== currentStepId) {
-    currentStepId = stepId;
-    $$('.step', stepsEl || document).forEach((stepEl) => {
-      stepEl.classList.toggle('is-current', stepEl.dataset.step === currentStepId);
-    });
-  }
+  currentStepId = stepId;
+  // Vista de asistente: solo se muestra el paso actual.
+  $$('.step', stepsEl || document).forEach((stepEl) => {
+    const isCurrent = stepEl.dataset.step === currentStepId;
+    stepEl.classList.toggle('is-current', isCurrent);
+    stepEl.hidden = !isCurrent;
+  });
   syncStepNav();
-}
-
-function updateCurrentFromScroll() {
-  if (!stepsEl) return;
-  // Línea de lectura: por debajo del encabezado y del ancla de los pasos
-  // (scroll-padding 84px + scroll-margin 80px = 164px, más un margen).
-  const probe = 176;
-  const first = stepsEl.querySelector('.step');
-  if (!first) return;
-
-  let candidate = first.dataset.step;
-  if (first.getBoundingClientRect().top <= probe) {
-    $$('.step', stepsEl).forEach((stepEl) => {
-      if (stepEl.getBoundingClientRect().top <= probe) candidate = stepEl.dataset.step;
-    });
-  }
-
-  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-    candidate = STEP_IDS[TOTAL_STEPS - 1];
-  }
-
-  setCurrentStep(candidate);
 }
 
 function goToStep(stepId, { focus = true } = {}) {
@@ -525,7 +503,8 @@ function goNextFrom(stepId) {
   const index = STEP_IDS.indexOf(stepId);
   if (index < 0) return;
 
-  if (!completedFor(activeDay).includes(stepId)) toggleDone(stepId);
+  const wasDone = completedFor(activeDay).includes(stepId);
+  if (!wasDone) toggleDone(stepId);
 
   if (index < TOTAL_STEPS - 1) {
     goToStep(STEP_IDS[index + 1]);
@@ -535,6 +514,8 @@ function goNextFrom(stepId) {
   if (!isNightComplete(activeDay)) {
     const missing = TOTAL_STEPS - completedFor(activeDay).length;
     toast(`Faltan ${missing} ${missing === 1 ? 'paso' : 'pasos'} por completar.`);
+  } else if (wasDone) {
+    celebrateNight(activeDay);
   }
 }
 
@@ -581,18 +562,6 @@ function initGuide() {
   if (stepPrevBtn) stepPrevBtn.addEventListener('click', () => goPrevFrom(currentStepId));
   if (stepNextBtn) stepNextBtn.addEventListener('click', () => goNextFrom(currentStepId));
 
-  let spyFrame = 0;
-  const requestStepSpy = () => {
-    if (spyFrame) return;
-    spyFrame = window.requestAnimationFrame(() => {
-      spyFrame = 0;
-      updateCurrentFromScroll();
-    });
-  };
-  window.addEventListener('scroll', requestStepSpy, { passive: true });
-  window.addEventListener('resize', requestStepSpy, { passive: true });
-  requestStepSpy();
-
   if (resetNightBtn) {
     resetNightBtn.addEventListener('click', () => {
       delete state.completed[activeDay];
@@ -600,6 +569,7 @@ function initGuide() {
       saveState();
       renderSteps();
       updateProgress();
+      goToStep(STEP_IDS[0], { focus: false });
       toast('Progreso de esta noche reiniciado');
     });
   }
@@ -745,10 +715,7 @@ function initCelebrate() {
     }
 
     selectDay(activeDay + 1, { scroll: false });
-    window.requestAnimationFrame(() => {
-      scrollToEl($('#paso-cruz') || guideEl, 'start');
-      focusStepTitle('cruz');
-    });
+    window.requestAnimationFrame(() => goToStep(currentStepId));
   });
 
   $('#celebrateSecondary')?.addEventListener('click', () => {
