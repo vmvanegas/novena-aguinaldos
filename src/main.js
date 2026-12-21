@@ -330,16 +330,16 @@ function stepContent(id) {
     case 'virgen':
       return `
         ${prayerTexts([PRAYERS.virgen.text])}
-        ${rubric('×3', 'Se reza tres veces el Ave María.')}
+        ${rubric('×3', 'Se reza tres veces el Avemaría.')}
         ${auxBlock({
-          summary: 'Ver el Ave María',
+          summary: 'Ver el Avemaría',
           prayers: [PRAYERS.aveMaria],
           note: 'Esta edición indica tres Avemarías; en algunas versiones se rezan nueve.',
         })}`;
     case 'jose':
       return `
         ${prayerTexts([PRAYERS.jose.text])}
-        ${rubric('1', 'Se reza el Padre Nuestro, el Ave María y un Gloria al Padre.')}
+        ${rubric('1', 'Se reza el Padrenuestro, el Avemaría y un Gloria al Padre.')}
         ${auxBlock({
           summary: 'Ver las tres oraciones',
           prayers: [PRAYERS.padreNuestro, PRAYERS.aveMaria, PRAYERS.gloria],

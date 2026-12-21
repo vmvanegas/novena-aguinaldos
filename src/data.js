@@ -23,12 +23,12 @@ export const PRAYERS = {
   },
   padreNuestro: {
     id: 'padreNuestro',
-    title: 'Padre Nuestro',
+    title: 'Padrenuestro',
     text: 'Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu Reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.',
   },
   aveMaria: {
     id: 'aveMaria',
-    title: 'Ave María',
+    title: 'Avemaría',
     text: 'Dios te salve, María, llena eres de gracia; el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.',
   },
   diaria: {
@@ -93,7 +93,7 @@ export const STEPS = [
     id: 'jose',
     title: 'Oración a San José',
     kind: 'Siempre',
-    hint: 'Con un Padre Nuestro, un Ave María y un Gloria.',
+    hint: 'Con un Padrenuestro, un Avemaría y un Gloria.',
   },
   {
     id: 'gozos',
@@ -235,7 +235,7 @@ export const GOZOS = {
     [
       '¡Oh Adonaí potente que a Moisés hablando,',
       'de Israel al pueblo disteis los mandatos!',
-      '¡Ah! Ven prontamente para rescatarnos,',
+      '¡Ah! ¡Ven prontamente para rescatarnos,',
       'y que un Niño débil muestre fuerte brazo!',
     ],
     [
@@ -287,7 +287,7 @@ export const GOZOS = {
       'mi constante amigo, mi divino hermano!',
     ],
     [
-      '¡Vé ante mis ojos de ti enamorados!',
+      '¡Ve ante mis ojos de ti enamorados!',
       '¡Bese ya tus plantas! ¡Bese ya tus manos!',
       '¡Prosternado en tierra, te tiendo los brazos,',
       'y aún más que mis frases te dice mi llanto!',
